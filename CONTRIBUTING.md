@@ -250,6 +250,45 @@ Nginx (port 2026) ← Unified entry point
 
 ## Development Workflow
 
+### Fork-Based Customization Workflow
+
+If you are maintaining a customized DeerFlow fork, use this branch layout to keep upstream syncs predictable:
+
+- `origin`: your fork
+- `upstream`: the official DeerFlow repository
+- `main`: a clean mirror of `upstream/main`
+- `dev`: your long-lived integration branch for secondary development
+- `feature/*`: short-lived branches for individual changes
+
+Recommended setup:
+
+```bash
+git remote rename origin upstream
+git remote add origin git@github.com:<your-account>/deer-flow.git
+git fetch --all --prune
+git branch --set-upstream-to=origin/main main
+```
+
+Recommended day-to-day workflow:
+
+```bash
+# Sync your local and fork main branch with upstream
+git checkout main
+git fetch upstream
+git merge --ff-only upstream/main
+git push origin main
+
+# Refresh your customization branch
+git checkout dev
+git merge main
+git push origin dev
+
+# Start a feature branch from dev
+git checkout -b feature/your-feature-name
+```
+
+This approach works well when you want to stay close to upstream while still keeping your product-specific work isolated.
+
 1. **Create a feature branch**:
    ```bash
    git checkout -b feature/your-feature-name

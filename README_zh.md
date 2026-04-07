@@ -539,7 +539,7 @@ DeerFlow 具备**系统指令执行、资源操作、业务逻辑调用**等关�
 
 ## 参与贡献
 
-欢迎参与贡献。开发环境、工作流和相关规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎参与贡献。开发环境、工作流和相关规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。如果你是基于 fork 做二次开发，里面也包含 `origin`、`upstream`、`main`、`dev` 和 `feature/*` 的推荐分支策略。
 
 目前回归测试已经覆盖 Docker sandbox 模式识别，以及 `backend/tests/` 中 provisioner kubeconfig-path 处理相关测试。
 
